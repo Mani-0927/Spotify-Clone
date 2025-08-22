@@ -1,0 +1,19 @@
+# Ignore system files and OS generated files
+*.log
+*.xml
+*.pyc
+__pycache__/
+Thumbs.db
+.DS_Store
+.vscode/
+AppData/
+Downloads/
+Documents/
+Contacts/
+Videos/
+Music/
+Favorites/
+Saved Games/
+
+# Ignore node_modules if any
+node_modules/
