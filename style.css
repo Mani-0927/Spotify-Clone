@@ -1,0 +1,2222 @@
+body {
+    background-color: black;
+    display: flex;
+}
+
+.nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    left: 0;
+}
+
+.search-box {
+    width: 250px;
+    position: relative;
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    position: relative;
+    /* padding: 4px; */
+}
+
+.SLogo {
+    width: 22px;
+    margin-left: 4px;
+}
+
+.SHome {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 30px;
+    height: 30px;
+    margin-left: 9px;
+    margin-bottom: 3px;
+    position: relative;
+    margin-top: 2px;
+    background-color: rgb(22, 21, 21);
+    border-radius: 50%;
+    transition: transform 0.25s ease-out;
+    text-decoration: none !important;
+}
+
+.SHome i {
+    color: white;
+    font-size: 14px;
+    transition: transform 0.25s ease-out;
+}
+
+.SHome i:hover {
+    transform: scale(1.08);
+}
+
+.SHome:hover {
+    background-color: #302e2e;
+    cursor: pointer;
+    transform: scale(1.08);
+}
+
+.SHome .txt {
+    position: absolute;
+    bottom: 120%;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #1a1a1a;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease-out;
+    z-index: 10;
+}
+
+/* Hover pe show karo */
+.SHome:hover .txt {
+    opacity: 1;
+}
+
+.search-box {
+    margin-bottom: 5px;
+    margin-left: 10px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 3px 10px 8px 36px;
+    font-size: 14px;
+    color: #5a5858;
+    background-color: #2d2c2c;
+    height: 22px;
+    border-style: none;
+    margin-left: 4px;
+    border-radius: 25px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.search-box input::placeholder {
+    color: #beb7b7;
+    /* light grey placeholder */
+    font-size: 10px;
+}
+
+.search-box .icon {
+    position: absolute;
+    top: 50%;
+    left: 13px;
+    transform: translateY(-50%);
+    font-size: 13px;
+    color: #b0b0b0;
+}
+
+.buttons {
+    display: flex;
+    padding-left: 12%;
+}
+
+.buttons a {
+    font-size: 11px;
+    text-decoration: none;
+    color: rgb(88, 78, 78);
+    padding: 2px;
+    margin-top: 10px;
+    font-weight: 600;
+}
+
+.link-list a {
+    font-family: 'Poppins', sans-serif;
+}
+
+.buttons .End {
+    padding-left: 13px;
+    font-size: 20px;
+    color: rgb(88, 78, 78);
+    margin-top: 5px;
+}
+
+.bt a {
+    text-decoration: none;
+    color: rgb(88, 78, 78);
+    padding-left: 30px;
+    font-size: 10px;
+    font-weight: 600
+}
+
+.bt .L {
+    margin-top: 5px;
+}
+
+.bt .H {
+    padding-left: 4px;
+}
+
+.bt .btn {
+    border-radius: 25px;
+    width: 75px;
+    height: 35px;
+    border-style: none;
+    font-weight: bold;
+    font-size: 11px;
+    margin-left: 20px;
+
+}
+
+.left-box {
+    width: 270px;
+    background-color: #141313;
+    border-radius: 6px;
+    position: fixed;
+    margin-top: 35px;
+}
+
+.left-box .head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 14px;
+    background-color: #1a1a1a;
+    /* Slightly lighter black */
+    height: 30px;
+    border-radius: 3px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.4);
+}
+
+.head .Lab {
+    font-size: 9px;
+    font-weight: bold;
+    color: white;
+    padding-bottom: 13px;
+    font-family: Verdana, Geneva, Tahoma, sans-serif
+}
+
+.head {
+    display: flex;
+    justify-content: space-between;
+    /* Left & Right align */
+    align-items: center;
+    /* Vertically center */
+    padding: 10px;
+    background-color: #222;
+    /* Optional: Background color */
+    color: white;
+    font-weight: bold;
+}
+
+.Plus {
+    position: relative;
+    cursor: pointer;
+    font-weight: bold;
+    display: inline-block;
+    font-size: 20px;
+    padding: 4px 8px;
+}
+
+.tooltip-text {
+    display: none;
+    position: absolute;
+    /* top: 3%; */
+    /* Below the + icon */
+    /* left: 50%; */
+    bottom: 120%;
+    transform: translateX(-40%);
+    /* transform: translateY(2%);/ */
+    background-color: #1a1a1a;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 10px;
+    white-space: nowrap;
+    z-index: 10;
+
+    transition: opacity 3s ease;
+}
+
+.Plus:hover {
+    background-color: #302e2e;
+    border-radius: 100px;
+}
+
+.Plus:hover .tooltip-text {
+    display: block;
+}
+
+.scroll {
+    overflow: hidden;
+    height: 114px;
+    scrollbar-color: black;
+}
+
+.scroll:hover {
+    overflow-y: auto;
+    /* Sirf hover karne par scroll bar dikhega */
+}
+
+/* Scroll bar width */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+/* Scroll bar track (background) */
+::-webkit-scrollbar-track {
+    background: transparent;
+    /* Track ko invisible rakha hai */
+}
+
+/* Scroll bar thumb (jo move karta hai) */
+::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.3);
+    /* Light gray with transparency *
+    /* Rounded corners */
+}
+
+/* Scroll bar thumb hover */
+::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.5);
+    /* Thoda aur visible on hover */
+}
+
+.scroll .box1 {
+    border-radius: 5px;
+    background-color: rgb(30, 28, 28);
+    margin: 6px;
+    color: white;
+    height: 100px;
+    position: relative;
+    overflow: hidden;
+}
+
+.box1 .H1 {
+    padding: 10px;
+    font-size: 10px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+}
+
+.scroll .para1 {
+    padding: 10px;
+    font-size: 8.5px;
+    font-family: Arial, sans-serif;
+    padding-bottom: 20px;
+    margin-top: -20px;
+    font-weight: bold;
+    color: whitesmoke
+}
+
+.scroll .btn1 button {
+    padding: 6px 12px;
+    border-radius: 30px;
+    border-style: none;
+    margin-top: -22px;
+    margin-left: 10px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    /* button ko center mein lana ho to */
+    align-items: center;
+    font-size: 9px;
+    font-weight: bold;
+
+}
+
+
+.scroll .box2 {
+    border-radius: 5px;
+    background-color: rgb(30, 28, 28);
+    margin: 6px;
+    color: white;
+    height: 100px;
+    position: relative;
+    /* overflow: hidden; */
+    margin-top: 15px;
+    box-sizing: border-box;
+}
+
+.scroll .H2 {
+    padding: 10px;
+    font-size: 10px;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+}
+
+.scroll .para2 {
+    padding: 10px;
+    font-size: 8.5px;
+    font-family: Arial, sans-serif;
+    padding-bottom: 20px;
+    margin-top: -20px;
+    font-weight: bold;
+    color: whitesmoke
+}
+
+.scroll .btn2 button {
+    padding: 6px 12px;
+    border-radius: 30px;
+    border-style: none;
+    margin-top: -22px;
+    margin-left: 10px;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    /* button ko center mein lana ho to */
+    align-items: center;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.foot .links {
+    margin-top: 17px;
+    padding-left: 20px;
+    /* display:flex; */
+}
+
+.foot .links a {
+    text-decoration: none;
+    color: rgb(171, 168, 168);
+    font-size: 8px;
+    font-family: serif;
+    padding-left: 2px;
+}
+
+.foot .links .C {
+    color: white;
+    text-decoration: underline;
+    font-size: 9px;
+}
+
+.foot {
+    height: 120px;
+}
+
+.foot .btn3 button {
+    background-color: #141313;
+    /* width: 100px; */
+    color: #ffffff;
+    margin: 20px;
+    font-size: 10px;
+    padding: 4px 11px;
+    transition: all 0.3s ease;
+    border-style: none;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.foot .btn3 button .image {
+    padding-top: 2px;
+}
+
+.foot .btn3 button .E {
+    padding-left: 5px;
+    padding-bottom: 5px;
+}
+
+
+.foot .btn3 button:hover {
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 0 1px white;
+}
+
+.right {
+    background-color: #242222;
+    width: 67%;
+    /* Don't use fixed width 100% */
+    height: 76%;
+    position: fixed;
+    margin-left: 33%;
+    margin-top: 35px;
+    border-radius: 6px;
+    box-sizing: border-box;
+    padding: 10px;
+    /* overflow: hidden; */
+    overflow-y: auto;
+    overflow-x: hidden;
+    /* No horizontal scroll on parent */
+}
+
+.right .Tmusic a {
+    font-size: 17px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+    margin: 30px;
+}
+
+.right .Tmusic {
+    padding-top: 17px;
+}
+
+.right a:hover {
+    text-decoration: underline;
+}
+
+.right .row1 {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 10px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    width: 90%;
+    margin-left: 4%;
+    overflow-x: auto;
+    /* white-space: nowrap; line break nhi hoga */
+
+}
+
+.row1::-webkit-scrollbar {
+    display: none;
+    height: 6px;
+}
+
+.row1::-webkit-scrollbar-track {
+    background: #2a2a2a;
+}
+
+.row1::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 10px;
+}
+
+.row1::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+.songsOne:hover,
+.songsTwo:hover,
+.songs3:hover,
+.songs4:hover,
+.songs5:hover,
+.songs6:hover,
+.songs7 {
+    transform: scale(1.05);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    background-color: #363636;
+}
+
+.songsOne {
+    width: 93px;
+    height: 179px;
+    border-radius: 8px;
+    /* overflow: hidden; */
+    margin-left: 0;
+    margin-right: 0;
+    margin-top: 3px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.cardOne {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.songsOne .cardOne img {
+    border-radius: 8px;
+    width: 90%;
+    height: 118px;
+    margin: 4px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.songsOne .cardOne .linksOne {
+    font-size: 11px;
+    margin-left: 15px;
+    margin-top: -2px;
+    text-decoration: none;
+    line-height: 1.3;
+}
+
+.linksOne a {
+    text-decoration: none;
+    color: white;
+}
+
+.singerOne {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 78px;
+    line-height: 0.2;
+    margin-top: 2px;
+    margin-left: 7px;
+    color: rgb(187 187 187);
+
+}
+
+.singerOne a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 8px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.songsOne:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.linksOne:hover {
+    text-decoration: underline;
+}
+
+.imgContainer {
+    position: relative;
+    width: 90%;
+}
+
+.imgContainer img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+/* .playButton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 14px;
+    padding: 6px 8px;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.imgContainer:hover .playButton {
+    opacity: 1;
+} */
+
+.songsTwo {
+    width: 122px;
+    /* background-color: aqua; */
+    height: 170px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: -4px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.cardTwo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.songsTwo .cardTwo img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 6px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.songsTwo .cardTwo .linksTwo {
+    width: 55px;
+    margin-left: -45px;
+    margin-top: -5px;
+    text-decoration: none;
+    line-height: 0.9;
+}
+
+.linksTwo a {
+    text-decoration: none;
+    color: white;
+    font-size: 11px;
+}
+
+.singerTwo {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 89px;
+    line-height: 0.1;
+    margin-top: 4px;
+    margin-left: -4px;
+    color: rgb(187 187 187);
+
+}
+
+.singerTwo a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 9px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.songsTwo:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.linksTwo:hover {
+    text-decoration: underline;
+}
+
+.imgContainer2 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgContainer2 img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+/* .playButton {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.6);
+    color: white;
+    font-size: 14px;
+    padding: 6px 8px;
+    border-radius: 50%;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.imgContainer:hover .playButton {
+    opacity: 1;
+} */
+
+.songs3 {
+    width: 122px;
+    /* background-color: aqua; */
+    height: 179px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: -4px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.card3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.songs3 .card3 img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 6px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.songs3 .card3 .links3 {
+    width: 67px;
+    margin-left: 9px;
+    margin-top: -5px;
+    text-decoration: none;
+    line-height: 0.9;
+}
+
+.links3 a {
+    text-decoration: none;
+    color: white;
+    font-size: 11px;
+}
+
+.singer3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 95px;
+    line-height: 0.1;
+    margin-top: 4px;
+    margin-left: 10px;
+    color: rgb(187 187 187);
+
+}
+
+.singer3 a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 9px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.songs3:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.links3:hover {
+    text-decoration: underline;
+}
+
+.imgContainer3 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgContainer3 img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+.songs4 {
+    width: 122px;
+    /* background-color: aqua; */
+    height: 179px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: -4px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.card4 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.songs4 .card4 img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 6px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.songs4 .card4 .links4 {
+    width: 87px;
+    margin-left: -15px;
+    margin-top: -5px;
+    text-decoration: none;
+    line-height: 0.9;
+}
+
+.links4 a {
+    text-decoration: none;
+    color: white;
+    font-size: 11px;
+}
+
+.singer4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 95px;
+    line-height: 0.1;
+    margin-top: 8px;
+    margin-left: -4px;
+    color: rgb(187 187 187);
+
+}
+
+.singer4 a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 9px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.songs4:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.links4:hover {
+    text-decoration: underline;
+}
+
+.imgContainer5 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgContainer4 img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+.songs5 {
+    width: 122px;
+    /* background-color: aqua; */
+    height: 179px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: -4px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.card5 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.songs5 .card5 img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 6px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.songs5 .card5 .links5 {
+    width: 87px;
+    margin-left: -15px;
+    margin-top: -5px;
+    text-decoration: none;
+    line-height: 0.9;
+}
+
+.links5 a {
+    text-decoration: none;
+    color: white;
+    font-size: 11px;
+}
+
+.singer5 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 95px;
+    line-height: 0.1;
+    margin-top: 4px;
+    margin-left: 0px;
+    color: rgb(187 187 187);
+
+}
+
+.singer5 a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 9px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.songs5:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.links5:hover {
+    text-decoration: underline;
+}
+
+.imgContainer5 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgContainer5 img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+.songs6 {
+    width: 122px;
+    /* background-color: aqua; */
+    height: 179px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: -4px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.card6 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.songs6 .card6 img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 6px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.songs6 .card6 .links6 {
+    width: 55px;
+    margin-left: -45px;
+    margin-top: -8px;
+    text-decoration: none;
+    line-height: 0.9;
+}
+
+.links6 a {
+    text-decoration: none;
+    color: white;
+    font-size: 11px;
+}
+
+.singer6 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 89px;
+    line-height: 0.1;
+    margin-top: 4px;
+    margin-left: -8px;
+    color: rgb(187 187 187);
+
+}
+
+.singer6 a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 9px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.songs6:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.links6:hover {
+    text-decoration: underline;
+}
+
+.imgContainer6 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgContainer6 img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+.songs7 {
+    width: 122px;
+    /* background-color: aqua; */
+    height: 160px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: 0px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+    overflow: visible;
+}
+
+.card7 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.songs7 .card7 img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 6px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.songs7 .card7 .links7 {
+    width: 55px;
+    margin-left: -45px;
+    margin-top: -5px;
+    text-decoration: none;
+    line-height: 0.9;
+}
+
+.links7 a {
+    text-decoration: none;
+    color: white;
+    font-size: 11px;
+}
+
+.singer7 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 89px;
+    line-height: 0.1;
+    margin-top: 4px;
+    margin-left: -12px;
+    color: rgb(187 187 187);
+
+}
+
+.singer7 a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 9px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.songs7:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.links7:hover {
+    text-decoration: underline;
+}
+
+.imgContainer7 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgContainer7 img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+.head2 {
+    margin-left: 34px;
+}
+
+.head2 a {
+    font-size: 17px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.row2 {
+    width: 100%;
+    height: 60%;
+    display: flex;
+    overflow: hidden;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+
+.row2 .card1 {
+    /* background-color: aquamarine; */
+    margin-left: 30px;
+    margin-top: 10px;
+    border-radius: 4px;
+    width: 21%;
+    height: 150px;
+}
+
+.row2 .card1 img {
+    width: 100px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin: 7px;
+}
+
+.card1 .about1 {
+    margin-left: 7px;
+    margin-top: -8px;
+}
+
+.about1 a {
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+}
+
+.about1 p {
+    margin-top: 2px;
+    font-size: 11px;
+    color: grey;
+}
+
+.card1:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.row2 .card2 {
+    /* background-color: aquamarine; */
+    margin-left: 2px;
+    margin-top: 10px;
+    border-radius: 4px;
+    width: 21%;
+    height: 150px;
+}
+
+.row2 .card2 img {
+    width: 100px;
+    object-fit: cover;
+    height: 100px;
+    border-radius: 100%;
+    margin: 7px;
+}
+
+.card2 .about2 {
+    margin-left: 7px;
+    margin-top: -8px;
+}
+
+.about2 a {
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+}
+
+.about2 p {
+    margin-top: 2px;
+    font-size: 11px;
+    color: grey;
+}
+
+.card2:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.row2 .card3 {
+    /* background-color: aquamarine; */
+    margin-left: 2px;
+    margin-top: 10px;
+    border-radius: 4px;
+    width: 21%;
+    height: 150px;
+}
+
+.row2 .card3 img {
+    width: 100px;
+    object-fit: cover;
+    height: 100px;
+    border-radius: 100%;
+    margin: 7px;
+}
+
+.card3 .about3 {
+    margin-left: -38px;
+    margin-top: -4px;
+}
+
+.about3 a {
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+}
+
+.about3 p {
+    margin-top: 2px;
+    font-size: 11px;
+    color: grey;
+}
+
+.card3:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.row2 .card4 {
+    /* background-color: aquamarine; */
+    margin-left: 2px;
+    margin-top: 10px;
+    border-radius: 4px;
+    width: 21%;
+    height: 150px;
+}
+
+.row2 .card4 img {
+    width: 100px;
+    object-fit: cover;
+    height: 100px;
+    border-radius: 100%;
+    margin: 7px;
+}
+
+.card4 .about4 {
+    margin-left: -33px;
+    margin-top: -4px;
+}
+
+.about4 a {
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+}
+
+.about4 p {
+    margin-top: 2px;
+    font-size: 11px;
+    color: grey;
+}
+
+.card4:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.row2 .card5 {
+    /* background-color: aquamarine; */
+    margin-left: 2px;
+    margin-top: 10px;
+    border-radius: 4px;
+    width: 21%;
+    height: 150px;
+}
+
+.row2 .card5 img {
+    width: 100px;
+    object-fit: cover;
+    height: 100px;
+    border-radius: 100%;
+    margin: 7px;
+}
+
+.card5 .about5 {
+    margin-left: -22px;
+    margin-top: -8px;
+}
+
+.about5 a {
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+}
+
+.about5 p {
+    margin-top: 2px;
+    font-size: 11px;
+    color: grey;
+}
+
+.card5:hover {
+    cursor: pointer;
+    background-color: #464646;
+}
+
+.row2 .card6 {
+    /* background-color: aquamarine; */
+    margin-left: 2px;
+    margin-top: 10px;
+    border-radius: 4px;
+    width: 21%;
+    height: 150px;
+}
+
+.row2 .card6 img {
+    width: 100px;
+    object-fit: cover;
+    height: 100px;
+    border-radius: 100%;
+    margin: 7px;
+}
+
+.card6 .about6 {
+    margin-left: -38px;
+    margin-top: -8px;
+}
+
+.about6 a {
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+}
+
+.about6 p {
+    margin-top: 2px;
+    font-size: 11px;
+    color: grey;
+}
+
+.card6:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.album {
+    width: 90%;
+    height: 65%;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    overflow: hidden;
+    overflow-x: auto;
+    scrollbar-width: none;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    margin-left: 25px;
+}
+
+.head3 {
+    margin-left: 34px;
+}
+
+.head3 a {
+    font-size: 17px;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: white;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.song1 {
+    width: 122px;
+    /* background-color: aqua; */
+    height: 170px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: 2px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.c1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.song1 .c1 img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 6px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.song1 .c1 .link1 {
+    width: 87px;
+    margin-left: -15px;
+    margin-top: -5px;
+    text-decoration: none;
+    line-height: 0.9;
+}
+
+.link1 a {
+    text-decoration: none;
+    color: white;
+    font-size: 11px;
+}
+
+.singer1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 95px;
+    line-height: 0.1;
+    margin-top: 4px;
+    margin-left: -5px;
+    color: rgb(187 187 187);
+
+}
+
+.singer1 a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 10px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.song1:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.link1:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+.imgCont1 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgCont1 img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+.song2 {
+    width: 122px;
+    /* background-color: aqua; */
+    height: 170px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: -9px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.c2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.song2 .c2 img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 6px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.song2 .c2 .link2 {
+    width: 87px;
+    margin-left: -15px;
+    margin-top: -5px;
+    text-decoration: none;
+    line-height: 0.9;
+}
+
+.link2 a {
+    text-decoration: none;
+    color: white;
+    font-size: 11px;
+}
+
+.singer2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 95px;
+    line-height: 0.1;
+    margin-top: 4px;
+    margin-left: -5px;
+    color: rgb(187 187 187);
+
+}
+
+.singer2 a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 10px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.song2:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.link2:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+.imgCont2 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgCont2 img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+.song3 {
+    width: 102px;
+    /* background-color: aqua; */
+    height: 179px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: -9px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.c3 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.song3 .c3 img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 6px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.song3 .c3 .link3 {
+    width: 87px;
+    margin-left: 3px;
+    margin-top: -3px;
+    line-height: 1.1;
+    height: 28px;
+    /* Only 2 lines approx */
+    overflow: hidden;
+}
+
+.link3 a {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: white;
+    font-size: 11px;
+    text-decoration: none;
+    line-height: 1.1;
+}
+
+.singer3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 95px;
+    line-height: 0.1;
+    margin-top: 2px;
+    margin-left: 5px;
+    color: rgb(187 187 187);
+
+}
+
+.singer3 a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 10px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.song3:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.link3:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+.imgCont3 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgCont3 img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+.song4 {
+    width: 103px;
+    /* background-color: aqua; */
+    height: 170px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: -9px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.c4 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.song4 .c4 img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 5px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.song4 .c4 .link4 {
+    width: 87px;
+    margin-left: 3px;
+    margin-top: -3px;
+    line-height: 1.1;
+    height: 28px;
+    /* Only 2 lines approx */
+    overflow: hidden;
+}
+
+.link4 a {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: white;
+    font-size: 11px;
+    text-decoration: none;
+    line-height: 1.1;
+}
+
+.singer4 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 95px;
+    line-height: 0.1;
+    margin-top: -10px;
+    margin-left: 9px;
+    color: rgb(187 187 187);
+
+}
+
+.singer4 a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 10px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.song4:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.link4:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+.imgCont4 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgCont4img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+.song5 {
+    width: 103px;
+    /* background-color: aqua; */
+    height: 160px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: -9px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.c5 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.song5 .c5 img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 5px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.song5 .c5 .link5 {
+    width: 87px;
+    margin-left: 3px;
+    margin-top: -1px;
+    line-height: 1.1;
+    height: 28px;
+    /* Only 2 lines approx */
+    overflow: hidden;
+}
+
+.link5 a {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: white;
+    font-size: 11px;
+    text-decoration: none;
+    line-height: 1.1;
+}
+
+.singer5 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 95px;
+    line-height: 0.1;
+    margin-top: -10px;
+    margin-left: 9px;
+    color: rgb(187 187 187);
+
+}
+
+.singer5 a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 10px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.song5:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.link5:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+.imgCont5 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgCont5 img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+.song6 {
+    width: 103px;
+    /* background-color: aqua; */
+    height: 179px;
+    border-radius: 8px;
+    overflow: hidden;
+    margin-left: -9px;
+    margin-top: 4px;
+    display: flex;
+    flex-shrink: 0;
+    scroll-snap-align: start;
+}
+
+.c6 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* Center horizontally */
+}
+
+.song6 .c6 img {
+    border-radius: 8px;
+    width: 90%;
+    height: 113px;
+    margin: 5px;
+    object-fit: cover;
+    /* Image ko crop karega but stretch nahi karega */
+}
+
+.song6 .c6 .link6 {
+    width: 87px;
+    margin-left: 3px;
+    margin-top: -1px;
+    line-height: 1.1;
+    height: 40px;
+    /* Only 2 lines approx */
+    overflow: hidden;
+}
+
+.link6 a {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: white;
+    font-size: 11px;
+    text-decoration: none;
+    line-height: 1.1;
+}
+
+.singer6 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    /* Sirf 2 lines allow hongi */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 95px;
+    line-height: 0.1;
+    margin-top: -10px;
+    margin-left: 9px;
+    color: rgb(187 187 187);
+
+}
+
+.singer6 a {
+    margin: 0;
+    padding: 0;
+    line-height: normal;
+    font-size: 10px;
+    text-decoration: none;
+    color: rgb(187 187 187);
+}
+
+.song6:hover {
+    cursor: pointer;
+    background-color: #464646;
+
+}
+
+.link6:hover {
+    text-decoration: underline;
+    color: white;
+}
+
+.imgCont6 {
+    position: relative;
+    width: 100%;
+    /* margin-top: 4px; */
+}
+
+.imgCont6 img {
+    width: 100%;
+    display: block;
+    border-radius: 8px;
+}
+
+hr {
+    border: none;
+    border-top: 0.1px solid #424242;
+    margin-left: 10px;
+    width: 96%;
+}
+
+.footer {
+    display: flex;
+    margin-top: 30px;
+}
+
+.footer .one {
+    margin-left: 15px;
+    color: white;
+    font-size: 13px;
+}
+
+.L {
+    margin-left: -3px;
+    margin-top: -8px;
+}
+
+.one .L a {
+    display: block;
+    text-decoration: none;
+    color: rgb(177, 175, 175);
+    padding: 3px;
+    font-size: 11px;
+}
+
+.L a:hover {
+    text-decoration: underline;
+    -webkit-text-fill-color: white;
+}
+
+.two {
+    margin-left: 25px;
+    color: white;
+    font-size: 13px;
+}
+
+.L2 {
+    margin-left: -3px;
+    margin-top: -8px;
+}
+
+.two .L2 a {
+    display: block;
+    text-decoration: none;
+    color: rgb(177, 175, 175);
+    padding: 3px;
+    font-size: 11px;
+}
+
+.L2 a:hover {
+    text-decoration: underline;
+    -webkit-text-fill-color: white;
+}
+
+.three {
+    margin-left: 30px;
+    color: white;
+    font-size: 13px;
+}
+
+.L3 {
+    margin-left: -3px;
+    margin-top: -8px;
+}
+
+.three .L3 a {
+    display: block;
+    text-decoration: none;
+    color: rgb(177, 175, 175);
+    padding: 3px;
+    font-size: 11px;
+}
+
+.L3 a:hover {
+    text-decoration: underline;
+    -webkit-text-fill-color: white;
+}
+
+.four {
+    margin-left: 30px;
+    color: white;
+    font-size: 13px;
+}
+
+.L4 {
+    margin-left: -3px;
+    margin-top: -8px;
+}
+
+.four .L4 a {
+    display: block;
+    text-decoration: none;
+    color: rgb(177, 175, 175);
+    padding: 3px;
+    font-size: 11px;
+}
+
+.L4 a:hover {
+    text-decoration: underline;
+    -webkit-text-fill-color: white;
+}
+
+.insta-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 25px;
+    height: 25px;
+    background-color: black;
+    border-radius: 50%;
+    margin-top: 5px;
+    margin-left: 10px;
+    transition: background-color 0.3s ease;
+    text-decoration: none !important;
+}
+
+.insta-icon i {
+    color: white;
+    font-size: 10px;
+}
+
+.insta-icon:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    /* grey circle on hover */
+    text-decoration: none;
+}
+
+.Twitter-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 25px;
+    height: 25px;
+    margin-left: 7px;
+    margin-top: 5px;
+    background-color: black;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+    text-decoration: none !important;
+}
+
+.Twitter-icon i {
+    color: white;
+    font-size: 10px;
+}
+
+.Twitter-icon:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    /* grey circle on hover */
+    text-decoration: none;
+}
+
+.FB-icon {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 25px;
+    height: 25px;
+    margin-left: 7px;
+    margin-top: 5px;
+    background-color: black;
+    border-radius: 50%;
+    transition: background-color 0.3s ease;
+    text-decoration: none !important;
+}
+
+.FB-icon i {
+    color: white;
+    font-size: 10px;
+}
+
+.FB-icon:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    /* grey circle on hover */
+    text-decoration: none;
+}
+
+.new {
+    border: none;
+    border-top: 0.1px solid #424242;
+    margin-left: 10px;
+    margin-top: 30px;
+    width: 96%;
+}
+
+.end {
+    color: rgb(177, 175, 175);
+    font-size: 10px;
+    margin-top: 25px;
+    margin-left: 10px;
+    height: 15%;
+}
